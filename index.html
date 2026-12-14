@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0e10">
+<title>Калькулятор и запись — АВТОЗВУК 34, Камышин</title>
+<meta name="description" content="Демонстрационный калькулятор стоимости шумоизоляции, тонировки и полировки фар по прайсу АЗ 34 с заявкой для мастера.">
+<meta property="og:title" content="Калькулятор и запись — АВТОЗВУК 34">
+<meta property="og:description" content="Клиент видит цену по прайсу и оставляет заявку. Мастер получает готовый запрос.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://escape-re.github.io/avtozvuk-34-demo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="./img/logo-az34.png" type="image/png">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+  :root{
+    --bg:#0d0e10;
+    --surface:#15171b;
+    --surface-2:#1d2025;
+    --text:#f4efe5;
+    --muted:#a39d92;
+    --accent:#ff5300;
+    --ok:#8bd9a7;
+    --danger:#ff9a8a;
+    --line:rgba(244,239,229,.14);
+    --line-strong:rgba(244,239,229,.24);
+    --line-dark:rgba(13,14,16,.16);
+    --font-body:'Roboto',Arial,sans-serif;
+    --font-display:'Roboto Slab',Georgia,serif;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:48px; --s10:64px; --s11:80px; --s12:96px;
+    --r1:4px; --r2:10px; --r3:18px;
+    --t-fast:150ms ease;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:300;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  [hidden]{display:none!important}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button,select,input{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{width:min(1380px,calc(100% - 64px));margin:0 auto}
+
+  /* header */
+  .site-head{position:relative;z-index:3}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding:var(--s5) 0}
+  .brand{display:flex;align-items:center;gap:var(--s3);min-width:0}
+  .brand img{width:46px;height:46px;object-fit:contain;flex:0 0 auto}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.04em;line-height:1.05;white-space:nowrap}
+  .brand-place{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:5px;white-space:nowrap}
+  .top-right{display:flex;align-items:center;gap:var(--s5);flex:0 0 auto}
+  .top-phone{font-size:16px;font-weight:700;letter-spacing:.01em}
+  .demo-chip{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,83,0,.55);padding:7px 10px;border-radius:var(--r1)}
+
+  /* hero */
+  .hero{position:relative;isolation:isolate;background:var(--bg);padding:var(--s8) 0 var(--s10)}
+  .hero::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:100vh;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(13,14,16,.55) 0%,rgba(13,14,16,.3) 32%,rgba(13,14,16,.86) 82%,var(--bg) 100%),
+      linear-gradient(90deg,rgba(13,14,16,.97) 0%,rgba(13,14,16,.86) 35%,rgba(13,14,16,.55) 65%,rgba(13,14,16,.78) 100%),
+      url("./img/work-soundproofing-900.webp") center/cover no-repeat;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.16fr) minmax(0,.86fr);
+    grid-template-areas:"head client master" "extra client master";
+    gap:0 var(--s6);
+    align-items:start;
+  }
+  .intro-head{grid-area:head;padding-top:var(--s5);min-width:0}
+  .intro-extra{grid-area:extra;margin-top:var(--s7);min-width:0}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s5)}
+  .eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--accent)}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,3.6vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 var(--s5)}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:17px;line-height:1.5;color:#d8d2c8;margin:0;max-width:35ch}
+  .proof{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .proof strong{color:var(--text);font-weight:700}
+  .flow{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s5);font-size:13px;color:#cfc8bd}
+  .flow span{display:inline-flex;align-items:center;gap:var(--s2)}
+  .flow i{width:6px;height:6px;background:var(--accent);border-radius:50%;font-style:normal;flex:0 0 auto}
+  .note{margin:var(--s6) 0 0;padding:var(--s3) var(--s4);border-left:2px solid var(--accent);background:rgba(21,23,27,.7);font-size:14px;line-height:1.45;color:#d6d0c5;max-width:38ch}
+
+  /* cards */
+  .card{grid-area:client;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+  .who{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .who b{color:var(--text);font-weight:700}
+  .card-body{padding:var(--s5)}
+  .field{margin-bottom:var(--s5)}
+  .field:last-child{margin-bottom:0}
+  .label{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font-size:13px;color:var(--muted);margin-bottom:var(--s2)}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+  .tab{appearance:none;background:transparent;border:0;border-right:1px solid var(--line);color:#c9c3b8;font-size:13px;padding:var(--s3) var(--s1);text-align:center;transition:background var(--t-fast),color var(--t-fast)}
+  .tab:last-child{border-right:0}
+  .tab:hover{color:var(--text)}
+  .tab.is-on{background:var(--accent);color:var(--bg);font-weight:700}
+  .chips{display:grid;gap:6px}
+  .chips-7{grid-template-columns:repeat(7,1fr)}
+  .chips-4{grid-template-columns:repeat(2,1fr)}
+  .chip{appearance:none;background:transparent;border:1px solid var(--line);border-radius:var(--r1);color:#cfc8bd;font-size:13px;padding:10px var(--s1);text-align:center;transition:border-color var(--t-fast),background var(--t-fast),color var(--t-fast)}
+  .chip:hover{border-color:var(--line-strong);color:var(--text)}
+  .chip.is-on{border-color:var(--accent);background:rgba(255,83,0,.14);color:var(--text);font-weight:700}
+  .hint{font-size:13px;line-height:1.35;color:var(--muted);margin-top:var(--s2)}
+  select{appearance:none;width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r1);color:var(--text);padding:12px 36px 12px 12px;font-size:15px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .seg3,.seg2{display:grid;gap:6px}
+  .seg3{grid-template-columns:repeat(3,1fr)}
+  .seg2{grid-template-columns:repeat(2,1fr)}
+  .price-box{margin-top:var(--s5);padding:var(--s5);border:1px solid rgba(255,83,0,.36);background:rgba(255,83,0,.07);border-radius:var(--r2)}
+  .price-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c9b8a9;margin-bottom:var(--s1)}
+  .price{font-family:var(--font-display);font-weight:700;font-size:clamp(42px,4vw,56px);line-height:1;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .price-desc{font-size:14px;line-height:1.4;color:#d8d1c6;margin-top:var(--s3)}
+  .price-note{font-size:13px;line-height:1.4;color:var(--muted);margin-top:var(--s2)}
+  .cta{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:var(--s4);background:var(--accent);color:var(--bg);border:0;border-radius:var(--r2);padding:16px 18px;font-size:16px;font-weight:700;transition:background var(--t-fast)}
+  .cta:hover{background:#ff6a1f}
+  .cta span{font-size:20px;line-height:1}
+  .phone{display:inline-block;margin-top:var(--s4);font-size:14px;color:#d4cdc2}
+  .phone b{color:var(--text)}
+
+  /* form */
+  .request{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+  .input-label{display:block;font-size:13px;color:var(--muted);min-width:0}
+  .input-label .optional{float:right;color:#77736c;font-weight:400}
+  .input-label input,.input-label select{display:block;width:100%;margin-top:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r1);color:var(--text);padding:12px;font-size:16px;line-height:1.2}
+  .input-label input::placeholder{color:#8f897f;opacity:1}
+  .form-error{margin:var(--s3) 0 0;font-size:14px;line-height:1.35;color:var(--danger)}
+  .form-note{margin:var(--s3) 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+  .success{margin-top:var(--s4);padding:var(--s4);border:1px solid rgba(139,217,167,.45);background:rgba(139,217,167,.08);border-radius:var(--r2)}
+  .success b{display:block;font-size:16px;font-weight:700;margin-bottom:var(--s2)}
+  .success p{margin:0;font-size:14px;line-height:1.45;color:#d8d2c8}
+  .text-btn{appearance:none;background:none;border:0;padding:0;margin-top:var(--s3);font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+  /* master */
+  .master{grid-area:master;min-width:0;background:var(--text);color:var(--bg);border-radius:var(--r3);overflow:hidden;border:1px solid rgba(13,14,16,.08);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+  .master-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line-dark)}
+  .master-head .who{color:#5f584e}
+  .master-head .who b{color:var(--bg)}
+  .status{display:inline-block;font-size:13px;line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--bg);border-radius:2px}
+  .status[data-status="draft"]{color:#5f584e;border-color:rgba(13,14,16,.3)}
+  .status[data-status="new"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .status[data-status="accepted"]{background:var(--bg);border-color:var(--bg);color:var(--text)}
+  .master-body{padding:var(--s5)}
+  .master h2{font-family:var(--font-display);font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 var(--s4)}
+  .sheet{display:grid;grid-template-columns:38% 1fr;margin:0;font-size:14px}
+  .sheet dt,.sheet dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line-dark)}
+  .sheet dt{color:#5f584e;padding-right:var(--s3)}
+  .sheet dd{text-align:right;font-weight:400;overflow-wrap:anywhere}
+  .sheet dt:nth-last-of-type(1),.sheet dd:nth-last-of-type(1){border-bottom:0}
+  .master-total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s3);padding-top:var(--s4);border-top:2px solid var(--bg)}
+  .master-total span{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  .master-total b{font-family:var(--font-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .master-actions{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
+  .accept{appearance:none;background:var(--bg);color:var(--text);border:1px solid var(--bg);border-radius:var(--r1);padding:11px 14px;font-size:14px;font-weight:700}
+  .accept:disabled{opacity:.52;cursor:default}
+  .master-phone{font-size:14px;font-weight:700;border-bottom:1px solid var(--bg);padding-bottom:2px}
+  .master-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4);padding:var(--s4) var(--s5) var(--s5);border-top:1px solid var(--line-dark);font-size:13px;line-height:1.45;color:#5f584e}
+  .master-foot b{color:var(--bg)}
+  .reset{appearance:none;background:none;border:0;padding:0;color:#5f584e;font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+  /* after */
+  .after{background:#101215;border-top:1px solid var(--line);padding:var(--s11) 0}
+  .section-head{max-width:820px}
+  .section-head .eyebrow{margin-bottom:var(--s4)}
+  .section-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:var(--s9);margin-top:var(--s8)}
+  .compare-col h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 var(--s4);color:var(--muted)}
+  .compare-col ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+  .compare-col li{position:relative;padding-left:var(--s5);font-size:15px;line-height:1.5;color:#d0c9be}
+  .compare-col li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--muted)}
+  .compare-col + .compare-col{border-left:1px solid var(--line);padding-left:var(--s9)}
+  .compare-col + .compare-col li::before{background:var(--accent);height:8px;width:8px;border-radius:50%;top:.45em}
+  .compare-note{margin:var(--s7) 0 0;max-width:72ch;font-size:14px;line-height:1.5;color:var(--muted)}
+  .where{margin-top:var(--s9);padding-top:var(--s7);border-top:1px solid var(--line)}
+  .where h2{font-family:var(--font-display);font-size:24px;line-height:1.2;margin:0 0 var(--s5)}
+  .where-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s9)}
+  .where-row b{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+  .where-row span{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+
+  /* footer */
+  .site-foot{background:var(--bg);border-top:1px solid var(--line);padding:var(--s7) 0}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s8)}
+  .foot-brand{display:flex;align-items:center;gap:var(--s3);flex:0 0 auto}
+  .foot-brand img{width:40px;height:40px;object-fit:contain}
+  .foot-brand b{display:block;font-family:var(--font-display);font-size:15px;letter-spacing:.04em}
+  .foot-brand span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+  .foot-brand a{white-space:nowrap}
+  .foot-note{margin:0;max-width:62ch;font-size:13px;line-height:1.5;color:var(--muted)}
+
+  /* responsive */
+  @media (max-width:1180px){
+    .hero-grid{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-areas:"head head" "client master" "extra extra";
+      row-gap:var(--s5);
+    }
+    .intro-head{max-width:760px;padding-top:0}
+    .intro-extra{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start;margin-top:0}
+    .intro-extra .proof{grid-column:1}
+    .intro-extra .flow{grid-column:2;margin-top:0}
+    .intro-extra .note{grid-column:1 / -1;max-width:70ch;margin-top:0}
+    .lead{max-width:52ch}
+  }
+  @media (max-width:820px){
+    .wrap{width:min(100% - 32px,680px)}
+    .top-phone{display:none}
+    .brand-place{display:none}
+    .hero{padding:var(--s3) 0 var(--s8)}
+    .hero::before{
+      background:
+        linear-gradient(180deg,rgba(13,14,16,.7) 0%,rgba(13,14,16,.9) 60%,var(--bg) 100%),
+        url("./img/work-soundproofing-640.webp") center/cover no-repeat;
+    }
+    .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "client" "master" "extra"}
+    .intro-extra{display:block}
+    .intro-extra .flow{margin-top:var(--s4)}
+    .intro-extra .note{margin-top:var(--s4);max-width:none}
+    h1{font-size:clamp(32px,8vw,42px)}
+    .lead{font-size:16px}
+    .card-body,.master-body{padding:var(--s4)}
+    .card-head,.master-head{padding:var(--s4)}
+    .price-box{padding:var(--s4)}
+    .master-foot{padding:var(--s4);flex-direction:column;align-items:flex-start}
+    .form-grid{grid-template-columns:1fr}
+    .after{padding:var(--s9) 0}
+    .compare{grid-template-columns:1fr;gap:var(--s7);margin-top:var(--s6)}
+    .compare-col + .compare-col{border-left:0;padding-left:0;padding-top:var(--s6);border-top:1px solid var(--line)}
+    .where-row{grid-template-columns:1fr;gap:var(--s5)}
+    .foot-grid{flex-direction:column;gap:var(--s5)}
+  }
+  @media (max-width:420px){
+    .brand img{width:40px;height:40px}
+    .brand-name{font-size:16px}
+    .demo-chip{padding:6px 8px}
+    .price{font-size:44px}
+    .price-box{padding:var(--s3)}
+    .master h2{font-size:21px}
+    .sheet{font-size:13px}
+    .master-total b{font-size:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .intro-head,.client,.master,.intro-extra{animation:rise .5s ease-out both}
+    .client{animation-delay:.06s}
+    .master{animation-delay:.12s}
+    .intro-extra{animation-delay:.18s}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap top">
+    <div class="brand">
+      <img src="./img/logo-az34.png" width="46" height="46" alt="АЗ 34">
+      <div>
+        <div class="brand-name">АВТОЗВУК 34</div>
+        <div class="brand-place">Камышин · Короленко, 18</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <a class="top-phone" href="tel:+79377016660">+7 937 701-66-60</a>
+      <span class="demo-chip">Демо</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="calc">
+    <div class="wrap hero-grid">
+      <div class="intro-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Калькулятор и запись</div>
+        <h1>Цена и заявка <em>без звонка.</em></h1>
+        <p class="lead">Шумоизоляция, тонировка и полировка фар по прайсу АЗ 34. Клиент сам видит сумму и оставляет заявку — мастеру приходит готовый запрос.</p>
+      </div>
+
+      <section class="client card" id="client" aria-label="Калькулятор для клиента">
+        <div class="card-head">
+          <div class="who"><b>Клиент</b> · расчёт</div>
+          <div class="who">прайс АЗ 34</div>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="label">Услуга</div>
+            <div class="tabs" role="group" aria-label="Услуга">
+              <button class="tab is-on" type="button" data-service="sound" aria-pressed="true">Шумоизоляция</button>
+              <button class="tab" type="button" data-service="tint" aria-pressed="false">Тонировка</button>
+              <button class="tab" type="button" data-service="polish" aria-pressed="false">Полировка фар</button>
+            </div>
+          </div>
+
+          <div class="group" data-group="sound">
+            <div class="field">
+              <div class="label">Класс автомобиля</div>
+              <div class="chips chips-7" role="group" aria-label="Класс автомобиля">
+                <button class="chip" type="button" data-sound-class="vaz" aria-pressed="false">ВАЗ</button>
+                <button class="chip" type="button" data-sound-class="a" aria-pressed="false">A</button>
+                <button class="chip" type="button" data-sound-class="b" aria-pressed="false">B</button>
+                <button class="chip is-on" type="button" data-sound-class="c" aria-pressed="true">C</button>
+                <button class="chip" type="button" data-sound-class="d" aria-pressed="false">D</button>
+                <button class="chip" type="button" data-sound-class="e" aria-pressed="false">E</button>
+                <button class="chip" type="button" data-sound-class="g" aria-pressed="false">G</button>
+              </div>
+              <div class="hint">E — паркетники, G — внедорожники и минивэны</div>
+            </div>
+            <div class="field">
+              <label class="label" for="sound-scope">Объём работ</label>
+              <select id="sound-scope">
+                <option value="full">Полная</option>
+                <option value="doors2">2 двери</option>
+                <option value="doors4" selected>4 двери</option>
+                <option value="roof">Потолок</option>
+                <option value="floor">Пол салона</option>
+                <option value="trunk">Багажник</option>
+                <option value="hatch">Крышка багажника (хэтчбек)</option>
+                <option value="arches">Колёсные арки (1 шт.)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="label">Уровень</div>
+              <div class="seg3" role="group" aria-label="Уровень шумоизоляции">
+                <button class="chip is-on" type="button" data-sound-level="max" aria-pressed="true">Максимальная</button>
+                <button class="chip" type="button" data-sound-level="lux" aria-pressed="false">Люкс</button>
+                <button class="chip" type="button" data-sound-level="premium" aria-pressed="false">Премиум</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group" data-group="tint" hidden>
+            <div class="field">
+              <div class="label">Класс автомобиля</div>
+              <div class="chips chips-7" role="group" aria-label="Класс автомобиля">
+                <button class="chip" type="button" data-tint-class="a" aria-pressed="false">A</button>
+                <button class="chip is-on" type="button" data-tint-class="b" aria-pressed="true">B</button>
+                <button class="chip" type="button" data-tint-class="c" aria-pressed="false">C</button>
+                <button class="chip" type="button" data-tint-class="d" aria-pressed="false">D</button>
+                <button class="chip" type="button" data-tint-class="e" aria-pressed="false">E</button>
+                <button class="chip" type="button" data-tint-class="g" aria-pressed="false">G</button>
+                <button class="chip" type="button" data-tint-class="micro" aria-pressed="false">Микроавтобус</button>
+              </div>
+              <div class="hint">E — паркетники, G — внедорожники и минивэны</div>
+            </div>
+            <div class="field">
+              <div class="label">Плёнка</div>
+              <div class="chips chips-4" role="group" aria-label="Плёнка">
+                <button class="chip" type="button" data-tint-film="standard" aria-pressed="false">Стандарт</button>
+                <button class="chip" type="button" data-tint-film="metal" aria-pressed="false">Металлизированная</button>
+                <button class="chip is-on" type="button" data-tint-film="ceramic" aria-pressed="true">Керамическая</button>
+                <button class="chip" type="button" data-tint-film="llumar" aria-pressed="false">Llumar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group" data-group="polish" hidden>
+            <div class="field">
+              <div class="label">Работы</div>
+              <div class="seg2" role="group" aria-label="Вид работ">
+                <button class="chip" type="button" data-polish-type="polish" aria-pressed="false">Полировка</button>
+                <button class="chip is-on" type="button" data-polish-type="restore" aria-pressed="true">Полное восстановление</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="label">Объём</div>
+              <div class="seg2" role="group" aria-label="Количество фар">
+                <button class="chip" type="button" data-polish-count="1" aria-pressed="false">1 фара</button>
+                <button class="chip is-on" type="button" data-polish-count="2" aria-pressed="true">2 фары</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-box" aria-live="polite">
+            <div class="price-label">Итого по прайсу</div>
+            <div class="price" id="price">6 000 ₽</div>
+            <div class="price-desc" id="price-desc">4 двери · класс C · Максимальная</div>
+            <div class="price-note" id="price-note">Материалы включены. Универсалы — по классу E; арки не входят в полную обработку. Срок мастер подтвердит после осмотра.</div>
+          </div>
+
+          <button class="cta" id="open-form" type="button">Оставить заявку <span aria-hidden="true">→</span></button>
+
+          <form class="request" id="request-form" novalidate hidden>
+            <div class="form-grid">
+              <label class="input-label">Имя<input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
+              <label class="input-label">Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+              <label class="input-label">Машина <span class="optional">необязательно</span><input id="car" name="car" type="text" placeholder="Haval Jolion"></label>
+              <label class="input-label">Когда удобно<select id="when" name="when">
+                <option value="">Мастер предложит</option>
+                <option>Утро, 9:00–12:00</option>
+                <option>День, 12:00–15:00</option>
+                <option>Вечер, 15:00–18:00</option>
+              </select></label>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="cta" id="submit" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            <p class="form-note">Это демо: данные остаются на странице и никуда не отправляются.</p>
+          </form>
+
+          <div class="success" id="success" hidden>
+            <b>Заявка собрана.</b>
+            <p id="success-text">В рабочей версии она уйдёт мастеру в ВК или Telegram. Мастер подтвердит время и цену.</p>
+            <button class="text-btn" id="edit" type="button">Изменить</button>
+          </div>
+
+          <a class="phone" href="tel:+79377016660">Или позвонить: <b>+7 937 701-66-60</b></a>
+        </div>
+      </section>
+
+      <aside class="master" id="master" aria-label="Что получает мастер">
+        <div class="master-head">
+          <div class="who"><b>Мастер</b> · заявка</div>
+          <span class="status" id="m-status" data-status="draft">Черновик</span>
+        </div>
+        <div class="master-body">
+          <h2>Что приходит мастеру</h2>
+          <dl class="sheet">
+            <dt>Услуга</dt><dd id="m-service">Шумоизоляция</dd>
+            <dt>Детали</dt><dd id="m-details">4 двери · класс C · Максимальная</dd>
+            <dt>Клиент</dt><dd id="m-client">—</dd>
+            <dt>Телефон</dt><dd id="m-phone">—</dd>
+            <dt>Машина</dt><dd id="m-car">Класс C</dd>
+            <dt>Когда</dt><dd id="m-when">—</dd>
+          </dl>
+          <div class="master-total"><span>Итого</span><b id="m-total">6 000 ₽</b></div>
+          <div class="master-actions">
+            <button class="accept" id="accept" type="button" hidden>Принять заявку</button>
+            <a class="master-phone" href="tel:+79377016660">Позвонить</a>
+          </div>
+        </div>
+        <div class="master-foot">
+          <span>В рабочей версии — в ВК, Telegram или таблицу. <b>Куда именно — выбираете вы.</b></span>
+          <button class="reset" id="reset" type="button">Сбросить</button>
+        </div>
+      </aside>
+
+      <div class="intro-extra">
+        <div class="proof">
+          <span><strong>4,9</strong> на Яндекс.Картах · 250 оценок</span>
+          <span><strong>с 2006 года</strong> в Камышине</span>
+        </div>
+        <div class="flow">
+          <span><i></i>выбирает услугу</span>
+          <span><i></i>видит цену</span>
+          <span><i></i>оставляет заявку</span>
+        </div>
+        <p class="note">Это не сайт, а инструмент. Его можно поставить ссылкой в ВК, карты и Авито — там, где клиент уже вас нашёл.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" id="after">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Что меняется</div>
+        <h2>Сейчас — звонок и таблица.<br>С калькулятором — заявка с ценой.</h2>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>Сейчас</h3>
+          <ul>
+            <li>Цены — в таблицах на сайте: чтобы узнать сумму, надо найти страницу, класс и объём.</li>
+            <li>На картах цены почти нет: в Яндексе две позиции с пометкой «давно не обновлялось», в 2ГИС раздел цен пустой.</li>
+            <li>Запись — звонок или сообщение. Мастер вручную переспрашивает класс, объём и время.</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h3>С калькулятором</h3>
+          <ul>
+            <li>Клиент сам выбирает услугу, класс и объём — видит сумму из прайса.</li>
+            <li>Оставляет имя, телефон, машину и удобное время.</li>
+            <li>Мастер получает готовую заявку: услуга, объём, сумма, контакт, время.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="compare-note">Калькулятор не заменяет звонок и мастера. Он снимает типовые вопросы и собирает заявку до звонка; кнопка «позвонить» остаётся.</p>
+
+      <div class="where">
+        <h2>Куда поставить ссылку</h2>
+        <div class="where-row">
+          <div><b>ВКонтакте</b><span>3,8 тыс. подписчиков. Ссылка в меню сообщества.</span></div>
+          <div><b>Яндекс.Карты</b><span>4,9 из 5, 250 оценок. В карточке сейчас нет сайта.</span></div>
+          <div><b>Авито</b><span>37 активных объявлений, 4,7 из 5, 79 отзывов. Ссылка в профиле.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="./img/logo-az34.png" width="40" height="40" alt="АЗ 34">
+      <div>
+        <b>АВТОЗВУК 34</b>
+        <span>Камышин, ул. Короленко, 18 · <a href="tel:+79377016660">+7 937 701-66-60</a></span>
+      </div>
+    </div>
+    <p class="foot-note">Демонстрационный макет. Не официальный сайт. Заявки в демо не отправляются. Цены — с сайта АЗ 34 на 14.12.2026; точную сумму и срок подтверждает мастер.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const MONEY = new Intl.NumberFormat('ru-RU');
+  const money = (n) => MONEY.format(n) + ' ₽';
+
+  const SOUND = {
+    classes: ['vaz','a','b','c','d','e','g'],
+    classLabels: {vaz:'ВАЗ',a:'A',b:'B',c:'C',d:'D',e:'E',g:'G'},
+    levelLabels: {max:'Максимальная',lux:'Люкс',premium:'Премиум'},
+    scopeLabels: {full:'Полная',doors2:'2 двери',doors4:'4 двери',roof:'Потолок',floor:'Пол салона',trunk:'Багажник',hatch:'Крышка багажника (хэтчбек)',arches:'Колёсные арки (1 шт.)'},
+    prices: {
+      max: {
+        full:[19500,21000,22000,24000,26000,31000,35000],
+        doors2:[2600,2800,2900,3000,3200,3800,4200],
+        doors4:[5200,5600,5800,6000,6400,7600,8400],
+        roof:[2900,3500,3700,4000,4400,5900,6800],
+        floor:[5500,5800,5900,6500,6900,7900,8900],
+        trunk:[5300,5400,5600,6300,6900,7900,8900],
+        hatch:[600,700,1000,1200,1400,1700,2000],
+        arches:[1500,1600,1700,1800,1900,2200,2500]
+      },
+      lux: {
+        full:[29500,31500,33500,35500,37500,42500,51500],
+        doors2:[4000,4300,4500,4700,4900,5000,6000],
+        doors4:[8000,8900,9000,9400,9800,10000,12000],
+        roof:[4000,4300,4800,5300,5800,7500,9500],
+        floor:[7800,8400,8800,9300,9800,11000,13000],
+        trunk:[7800,8100,8600,9000,9400,11000,13000],
+        hatch:[1900,2100,2300,2500,2700,3000,4000],
+        arches:[2000,2100,2200,2300,2400,2700,3000]
+      },
+      premium: {
+        full:[42500,44000,47500,49800,53000,61500,68000],
+        doors2:[7000,7300,7600,7900,8500,9000,9500],
+        doors4:[14000,14600,15200,15800,17000,18000,19000],
+        roof:[6500,6800,7000,7500,8000,11000,12000],
+        floor:[9500,9800,11000,11500,12000,14000,16000],
+        trunk:[9500,9800,11000,11500,12000,14000,16000],
+        hatch:[3000,3000,3300,3500,4000,4500,5000],
+        arches:[2700,2800,2900,3000,3100,3400,3700]
+      }
+    }
+  };
+
+  const TINT = {
+    classes:['a','b','c','d','e','g','micro'],
+    classLabels:{a:'A',b:'B',c:'C',d:'D',e:'E',g:'G',micro:'Микроавтобус'},
+    films:['standard','metal','ceramic','llumar'],
+    filmLabels:{standard:'Стандарт',metal:'Металлизированная',ceramic:'Керамическая',llumar:'Llumar'},
+    prices:{
+      standard:[1900,2000,2300,2600,2900,3500,4500],
+      metal:[2700,2800,3300,3600,3900,4500,5500],
+      ceramic:[3800,3900,4500,4900,5500,6500,7500],
+      llumar:[3800,3900,4500,4900,5500,6500,7500]
+    }
+  };
+
+  const POLISH = {
+    typeLabels:{polish:'Полировка',restore:'Полное восстановление'},
+    prices:{polish:{1:600,2:1000},restore:{1:1100,2:2000}}
+  };
+
+  const DEFAULT_STATE = {
+    service:'sound',
+    sound:{carClass:'c',scope:'doors4',level:'max'},
+    tint:{carClass:'b',film:'ceramic'},
+    polish:{type:'restore',count:2},
+    request:{name:'',phone:'',car:'',when:''},
+    submitted:false,
+    accepted:false,
+    formOpen:false
+  };
+
+  let state = clone(DEFAULT_STATE);
+
+  function clone(v){ return JSON.parse(JSON.stringify(v)); }
+  function $(sel){ return document.querySelector(sel); }
+  function $$(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function price(){
+    if(state.service === 'sound'){
+      const i = SOUND.classes.indexOf(state.sound.carClass);
+      return SOUND.prices[state.sound.level][state.sound.scope][i];
+    }
+    if(state.service === 'tint'){
+      const i = TINT.classes.indexOf(state.tint.carClass);
+      return TINT.prices[state.tint.film][i];
+    }
+    return POLISH.prices[state.polish.type][state.polish.count];
+  }
+
+  function shortDesc(){
+    if(state.service === 'sound'){
+      return SOUND.scopeLabels[state.sound.scope] + ' · класс ' + SOUND.classLabels[state.sound.carClass] + ' · ' + SOUND.levelLabels[state.sound.level];
+    }
+    if(state.service === 'tint'){
+      return 'класс ' + TINT.classLabels[state.tint.carClass] + ' · ' + TINT.filmLabels[state.tint.film];
+    }
+    return (state.polish.count === 1 ? '1 фара' : '2 фары') + ' · ' + POLISH.typeLabels[state.polish.type];
+  }
+
+  function serviceName(){
+    if(state.service === 'sound') return 'Шумоизоляция';
+    if(state.service === 'tint') return 'Тонировка';
+    return 'Полировка фар';
+  }
+
+  function carLine(){
+    let base = '';
+    if(state.service === 'sound') base = 'Класс ' + SOUND.classLabels[state.sound.carClass];
+    if(state.service === 'tint') base = 'Класс ' + TINT.classLabels[state.tint.carClass];
+    if(state.service === 'polish') base = state.polish.count === 1 ? '1 фара' : '2 фары';
+    const car = state.request.car.trim();
+    return car ? base + ' · ' + car : base;
+  }
+
+  function priceNote(){
+    if(state.service === 'sound') return 'Материалы включены. Универсалы — по классу E; арки не входят в полную обработку. Срок мастер подтвердит после осмотра.';
+    if(state.service === 'tint') return 'Цена из прайса на тонировку. Срочность и объём мастер подтвердит.';
+    return 'Цена за работы. Мастер подтвердит после осмотра.';
+  }
+
+  function setPressed(sel, isOn){
+    $$(sel).forEach(function(el){
+      const on = isOn(el);
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render(){
+    setPressed('.tab[data-service]', function(el){ return el.getAttribute('data-service') === state.service; });
+
+    $$('.group').forEach(function(g){ g.hidden = g.getAttribute('data-group') !== state.service; });
+
+    setPressed('[data-sound-class]', function(el){ return el.getAttribute('data-sound-class') === state.sound.carClass; });
+    setPressed('[data-sound-level]', function(el){ return el.getAttribute('data-sound-level') === state.sound.level; });
+    setPressed('[data-tint-class]', function(el){ return el.getAttribute('data-tint-class') === state.tint.carClass; });
+    setPressed('[data-tint-film]', function(el){ return el.getAttribute('data-tint-film') === state.tint.film; });
+    setPressed('[data-polish-type]', function(el){ return el.getAttribute('data-polish-type') === state.polish.type; });
+    setPressed('[data-polish-count]', function(el){ return Number(el.getAttribute('data-polish-count')) === state.polish.count; });
+
+    $('#sound-scope').value = state.sound.scope;
+
+    const p = price();
+    $('#price').textContent = money(p);
+    $('#price-desc').textContent = shortDesc();
+    $('#price-note').textContent = priceNote();
+
+    $('#m-service').textContent = serviceName();
+    $('#m-details').textContent = shortDesc();
+    $('#m-client').textContent = state.request.name.trim() || '—';
+    $('#m-phone').textContent = state.request.phone.trim() || '—';
+    $('#m-car').textContent = carLine();
+    $('#m-when').textContent = state.request.when || (state.submitted ? 'Мастер предложит' : '—');
+    $('#m-total').textContent = money(p);
+
+    const status = state.accepted ? 'accepted' : (state.submitted ? 'new' : 'draft');
+    const statusEl = $('#m-status');
+    statusEl.setAttribute('data-status', status);
+    statusEl.textContent = status === 'accepted' ? 'Принята' : (status === 'new' ? 'Новая' : 'Черновик');
+
+    const accept = $('#accept');
+    accept.hidden = !state.submitted;
+    accept.disabled = state.accepted;
+    accept.textContent = state.accepted ? 'Принята' : 'Принять заявку';
+
+    const form = $('#request-form');
+    const openBtn = $('#open-form');
+    const success = $('#success');
+    form.hidden = !state.formOpen || state.submitted;
+    openBtn.hidden = state.formOpen || state.submitted;
+    success.hidden = !state.submitted;
+    if(state.submitted){
+      $('#success-text').textContent = state.accepted
+        ? 'Мастер принял заявку и подтвердит время в ВК или по телефону.'
+        : 'В рабочей версии заявка уйдёт мастеру в ВК или Telegram. Мастер подтвердит время и цену.';
+    }
+  }
+
+  function change(fn){
+    fn();
+    if(state.submitted){
+      state.submitted = false;
+      state.accepted = false;
+      state.formOpen = false;
+    }
+    render();
+  }
+
+  $$('.tab[data-service]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.service = el.getAttribute('data-service'); }); });
+  });
+
+  $$('[data-sound-class]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.sound.carClass = el.getAttribute('data-sound-class'); }); });
+  });
+  $$('[data-sound-level]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.sound.level = el.getAttribute('data-sound-level'); }); });
+  });
+  $('#sound-scope').addEventListener('change', function(e){
+    change(function(){ state.sound.scope = e.target.value; });
+  });
+
+  $$('[data-tint-class]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.tint.carClass = el.getAttribute('data-tint-class'); }); });
+  });
+  $$('[data-tint-film]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.tint.film = el.getAttribute('data-tint-film'); }); });
+  });
+
+  $$('[data-polish-type]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.polish.type = el.getAttribute('data-polish-type'); }); });
+  });
+  $$('[data-polish-count]').forEach(function(el){
+    el.addEventListener('click', function(){ change(function(){ state.polish.count = Number(el.getAttribute('data-polish-count')); }); });
+  });
+
+  ['name','phone','car','when'].forEach(function(key){
+    const el = document.getElementById(key);
+    const evt = key === 'when' ? 'change' : 'input';
+    el.addEventListener(evt, function(){
+      state.request[key] = el.value;
+      $('#form-error').hidden = true;
+      render();
+    });
+  });
+
+  $('#open-form').addEventListener('click', function(){
+    state.formOpen = true;
+    render();
+    setTimeout(function(){ $('#name').focus(); }, 40);
+  });
+
+  $('#request-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = state.request.name.trim();
+    const digits = state.request.phone.replace(/\D/g, '');
+    const err = $('#form-error');
+    if(name.length < 2){
+      err.textContent = 'Напишите имя — мастеру будет проще связаться.';
+      err.hidden = false;
+      $('#name').focus();
+      return;
+    }
+    if(digits.length < 10){
+      err.textContent = 'Укажите телефон: минимум 10 цифр.';
+      err.hidden = false;
+      $('#phone').focus();
+      return;
+    }
+    err.hidden = true;
+    state.submitted = true;
+    state.accepted = false;
+    state.formOpen = false;
+    render();
+  });
+
+  $('#accept').addEventListener('click', function(){
+    if(!state.submitted) return;
+    state.accepted = true;
+    render();
+  });
+
+  $('#edit').addEventListener('click', function(){
+    state.submitted = false;
+    state.accepted = false;
+    state.formOpen = true;
+    render();
+    setTimeout(function(){ $('#name').focus(); }, 40);
+  });
+
+  $('#reset').addEventListener('click', function(){
+    state = clone(DEFAULT_STATE);
+    $('#name').value = '';
+    $('#phone').value = '';
+    $('#car').value = '';
+    $('#when').value = '';
+    $('#form-error').hidden = true;
+    $('#form-error').textContent = '';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
