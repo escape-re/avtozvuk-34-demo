@@ -14,6 +14,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="./img/logo-az34.png" type="image/png">
+<link rel="preload" href="./fonts/roboto-slab-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/roboto-300-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
   :root{
@@ -45,6 +47,8 @@
   button{cursor:pointer}
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .wrap{width:min(1380px,calc(100% - 64px));margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;z-index:10;background:var(--text);color:var(--bg);padding:8px 12px;font-size:14px}
+  .skip:focus{left:0;top:0}
 
   /* header */
   .site-head{position:relative;z-index:3}
@@ -55,7 +59,7 @@
   .brand-place{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:5px;white-space:nowrap}
   .top-right{display:flex;align-items:center;gap:var(--s5);flex:0 0 auto}
   .top-phone{font-size:16px;font-weight:700;letter-spacing:.01em}
-  .demo-chip{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(255,83,0,.55);padding:7px 10px;border-radius:var(--r1)}
+  .demo-chip{font-size:13px;letter-spacing:.04em;color:var(--accent);border:1px solid rgba(255,83,0,.55);padding:7px 10px;border-radius:var(--r1)}
 
   /* hero */
   .hero{position:relative;isolation:isolate;background:var(--bg);padding:var(--s8) 0 var(--s10)}
@@ -75,7 +79,7 @@
   }
   .intro-head{grid-area:head;padding-top:var(--s5);min-width:0}
   .intro-extra{grid-area:extra;margin-top:var(--s7);min-width:0}
-  .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s5)}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-bottom:var(--s5)}
   .eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--accent)}
   h1{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,3.6vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 var(--s5)}
   h1 em{font-style:normal;color:var(--accent)}
@@ -90,7 +94,7 @@
   /* cards */
   .card{grid-area:client;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28)}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
-  .who{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .who{font-size:13px;letter-spacing:.04em;color:var(--muted)}
   .who b{color:var(--text);font-weight:700}
   .card-body{padding:var(--s5)}
   .field{margin-bottom:var(--s5)}
@@ -113,13 +117,14 @@
   .seg3{grid-template-columns:repeat(3,1fr)}
   .seg2{grid-template-columns:repeat(2,1fr)}
   .price-box{margin-top:var(--s5);padding:var(--s5);border:1px solid rgba(255,83,0,.36);background:rgba(255,83,0,.07);border-radius:var(--r2)}
-  .price-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c9b8a9;margin-bottom:var(--s1)}
+  .price-label{font-size:13px;letter-spacing:.04em;color:#c9b8a9;margin-bottom:var(--s1)}
   .price{font-family:var(--font-display);font-weight:700;font-size:clamp(42px,4vw,56px);line-height:1;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
   .price-desc{font-size:14px;line-height:1.4;color:#d8d1c6;margin-top:var(--s3)}
   .price-note{font-size:13px;line-height:1.4;color:var(--muted);margin-top:var(--s2)}
   .cta{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:var(--s4);background:var(--accent);color:var(--bg);border:0;border-radius:var(--r2);padding:16px 18px;font-size:16px;font-weight:700;transition:background var(--t-fast)}
   .cta:hover{background:#ff6a1f}
   .cta span{font-size:20px;line-height:1}
+  .cta-submit{justify-content:center}
   .phone{display:inline-block;margin-top:var(--s4);font-size:14px;color:#d4cdc2}
   .phone b{color:var(--text)}
 
@@ -142,7 +147,7 @@
   .master-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line-dark)}
   .master-head .who{color:#5f584e}
   .master-head .who b{color:var(--bg)}
-  .status{display:inline-block;font-size:13px;line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--bg);border-radius:2px}
+  .status{display:inline-block;font-size:13px;line-height:1;letter-spacing:.02em;padding:6px 8px;border:1px solid var(--bg);border-radius:2px}
   .status[data-status="draft"]{color:#5f584e;border-color:rgba(13,14,16,.3)}
   .status[data-status="new"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
   .status[data-status="accepted"]{background:var(--bg);border-color:var(--bg);color:var(--text)}
@@ -154,7 +159,7 @@
   .sheet dd{text-align:right;font-weight:400;overflow-wrap:anywhere}
   .sheet dt:nth-last-of-type(1),.sheet dd:nth-last-of-type(1){border-bottom:0}
   .master-total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s3);padding-top:var(--s4);border-top:2px solid var(--bg)}
-  .master-total span{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  .master-total span{font-size:13px;letter-spacing:.04em}
   .master-total b{font-family:var(--font-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
   .master-actions{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
   .accept{appearance:none;background:var(--bg);color:var(--text);border:1px solid var(--bg);border-radius:var(--r1);padding:11px 14px;font-size:14px;font-weight:700}
@@ -170,9 +175,9 @@
   .section-head .eyebrow{margin-bottom:var(--s4)}
   .section-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:var(--s9);margin-top:var(--s8)}
-  .compare-col h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 var(--s4);color:var(--muted)}
+  .compare-col h3{font-size:15px;font-weight:700;letter-spacing:0;margin:0 0 var(--s4);color:var(--text)}
   .compare-col ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
-  .compare-col li{position:relative;padding-left:var(--s5);font-size:15px;line-height:1.5;color:#d0c9be}
+  .compare-col li{position:relative;padding-left:var(--s5);font-size:16px;line-height:1.5;color:#d0c9be}
   .compare-col li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--muted)}
   .compare-col + .compare-col{border-left:1px solid var(--line);padding-left:var(--s9)}
   .compare-col + .compare-col li::before{background:var(--accent);height:8px;width:8px;border-radius:50%;top:.45em}
@@ -192,6 +197,7 @@
   .foot-brand span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
   .foot-brand a{white-space:nowrap}
   .foot-note{margin:0;max-width:62ch;font-size:13px;line-height:1.5;color:var(--muted)}
+  .foot-note a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 
   /* responsive */
   @media (max-width:1180px){
@@ -257,13 +263,14 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#calc">К содержанию</a>
 <header class="site-head">
   <div class="wrap top">
     <div class="brand">
       <img src="./img/logo-az34.png" width="46" height="46" alt="АЗ 34">
       <div>
         <div class="brand-name">АВТОЗВУК 34</div>
-        <div class="brand-place">Камышин · Короленко, 18</div>
+        <div class="brand-place">Камышин, ул. Короленко, 18</div>
       </div>
     </div>
     <div class="top-right">
@@ -284,8 +291,8 @@
 
       <section class="client card" id="client" aria-label="Калькулятор для клиента">
         <div class="card-head">
-          <div class="who"><b>Клиент</b> · расчёт</div>
-          <div class="who">прайс АЗ 34</div>
+          <div class="who"><b>Клиент</b></div>
+          <div class="who">Прайс АЗ 34</div>
         </div>
         <div class="card-body">
           <div class="field">
@@ -379,7 +386,7 @@
           <div class="price-box" aria-live="polite">
             <div class="price-label">Итого по прайсу</div>
             <div class="price" id="price">6 000 ₽</div>
-            <div class="price-desc" id="price-desc">4 двери · класс C · Максимальная</div>
+            <div class="price-desc" id="price-desc">4 двери, класс C, Максимальная</div>
             <div class="price-note" id="price-note">Материалы включены. Универсалы — по классу E; арки не входят в полную обработку. Срок мастер подтвердит после осмотра.</div>
           </div>
 
@@ -398,7 +405,7 @@
               </select></label>
             </div>
             <p class="form-error" id="form-error" role="alert" hidden></p>
-            <button class="cta" id="submit" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+            <button class="cta cta-submit" id="submit" type="submit">Отправить заявку</button>
             <p class="form-note">Это демо: данные остаются на странице и никуда не отправляются.</p>
           </form>
 
@@ -414,14 +421,14 @@
 
       <aside class="master" id="master" aria-label="Что получает мастер">
         <div class="master-head">
-          <div class="who"><b>Мастер</b> · заявка</div>
+          <div class="who"><b>Мастер</b></div>
           <span class="status" id="m-status" data-status="draft">Черновик</span>
         </div>
         <div class="master-body">
           <h2>Что приходит мастеру</h2>
           <dl class="sheet">
             <dt>Услуга</dt><dd id="m-service">Шумоизоляция</dd>
-            <dt>Детали</dt><dd id="m-details">4 двери · класс C · Максимальная</dd>
+            <dt>Детали</dt><dd id="m-details">4 двери, класс C, Максимальная</dd>
             <dt>Клиент</dt><dd id="m-client">—</dd>
             <dt>Телефон</dt><dd id="m-phone">—</dd>
             <dt>Машина</dt><dd id="m-car">Класс C</dd>
@@ -441,7 +448,7 @@
 
       <div class="intro-extra">
         <div class="proof">
-          <span><strong>4,9</strong> на Яндекс.Картах · 250 оценок</span>
+          <span><strong>4,9</strong> на Яндекс.Картах, 250 оценок</span>
           <span><strong>с 2006 года</strong> в Камышине</span>
         </div>
         <div class="flow">
@@ -498,10 +505,10 @@
       <img src="./img/logo-az34.png" width="40" height="40" alt="АЗ 34">
       <div>
         <b>АВТОЗВУК 34</b>
-        <span>Камышин, ул. Короленко, 18 · <a href="tel:+79377016660">+7 937 701-66-60</a></span>
+        <span>Камышин, ул. Короленко, 18. <a href="tel:+79377016660">+7 937 701-66-60</a></span>
       </div>
     </div>
-    <p class="foot-note">Демонстрационный макет. Не официальный сайт. Заявки в демо не отправляются. Цены — с сайта АЗ 34 на 14.12.2026; точную сумму и срок подтверждает мастер.</p>
+    <p class="foot-note">Демонстрационный макет. Не официальный сайт. Заявки в демо не отправляются. Цены — с сайта АЗ 34 на 14.12.2026; точную сумму и срок подтверждает мастер. <a href="#calc">Вернуться к расчёту</a>.</p>
   </div>
 </footer>
 
@@ -598,12 +605,12 @@
 
   function shortDesc(){
     if(state.service === 'sound'){
-      return SOUND.scopeLabels[state.sound.scope] + ' · класс ' + SOUND.classLabels[state.sound.carClass] + ' · ' + SOUND.levelLabels[state.sound.level];
+      return SOUND.scopeLabels[state.sound.scope] + ', класс ' + SOUND.classLabels[state.sound.carClass] + ', ' + SOUND.levelLabels[state.sound.level];
     }
     if(state.service === 'tint'){
-      return 'класс ' + TINT.classLabels[state.tint.carClass] + ' · ' + TINT.filmLabels[state.tint.film];
+      return 'класс ' + TINT.classLabels[state.tint.carClass] + ', ' + TINT.filmLabels[state.tint.film];
     }
-    return (state.polish.count === 1 ? '1 фара' : '2 фары') + ' · ' + POLISH.typeLabels[state.polish.type];
+    return (state.polish.count === 1 ? '1 фара' : '2 фары') + ', ' + POLISH.typeLabels[state.polish.type];
   }
 
   function serviceName(){
@@ -618,7 +625,7 @@
     if(state.service === 'tint') base = 'Класс ' + TINT.classLabels[state.tint.carClass];
     if(state.service === 'polish') base = state.polish.count === 1 ? '1 фара' : '2 фары';
     const car = state.request.car.trim();
-    return car ? base + ' · ' + car : base;
+    return car ? base + ', ' + car : base;
   }
 
   function priceNote(){
